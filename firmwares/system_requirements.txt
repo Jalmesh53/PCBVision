@@ -1,0 +1,29 @@
+
+# Python Environment
+python3
+python3-pip
+python3-venv
+python3-dev
+
+# Raspberry Pi Camera
+rpicam-apps
+
+# Optical Character Recognition
+tesseract-ocr
+tesseract-ocr-eng
+
+# GPIO and I2C
+python3-lgpio
+python3-smbus
+i2c-tools
+
+# OpenCV System Libraries
+libgl1
+libglib2.0-0
+
+# Build Tools
+build-essential
+pkg-config
+
+# Repository Management
+git

@@ -1,0 +1,32 @@
+
+# PCBVision - Raspberry Pi Python Dependencies
+
+# FastAPI Backend
+fastapi
+uvicorn
+python-multipart
+pydantic
+
+# YOLO and Deep Learning
+ultralytics
+torch
+torchvision
+
+# Computer Vision
+opencv-python
+numpy
+Pillow
+
+# Optical Character Recognition
+pytesseract
+
+# GPIO Control
+gpiozero
+lgpio
+
+# I2C LCD Display
+RPLCD
+smbus2
+
+# OpenRouter API
+requests
