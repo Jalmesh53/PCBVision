@@ -4,13 +4,25 @@ PCBVision is an integrated Automated Optical Inspection (AOI) prototype for Prin
 
 ![PCBVision prototype](Images/Collage%20image.png)
 
+---
+
+## Working Demonstration
+
+Watch PCBVision's working prototype in action.
+
+[<img src="PCBVision%20Working%20Prototype%20Video/YT%20Thumbnail.jpeg" width="450" alt="PCBVision Working Prototype">](https://www.youtube.com/watch?v=T1Ay02r9eoU)
+
+[Watch the Complete Demonstration on YouTube](https://www.youtube.com/watch?v=T1Ay02r9eoU)
+
+---
+
 ## Project repositories
 
-| Module | Repository |
-|---|---|
-| Raspberry Pi firmware and hardware integration | [PCBVision — Jalmesh53](https://github.com/Jalmesh53/PCBVision) (this repository) |
-| Machine learning, training and evaluation | [PCBVision-ML-Module — SiddheshMurkute](https://github.com/SiddheshMurkute/PCBVision-ML-Module) |
-| Windows backend and web dashboard | [PCB-Vision — prit-esh-20](https://github.com/prit-esh-20/PCB-Vision) |
+| Module                                         | Repository                                                                                      |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Raspberry Pi firmware and hardware integration | [PCBVision — Jalmesh53](https://github.com/Jalmesh53/PCBVision) (this repository)               |
+| Machine learning, training and evaluation      | [PCBVision-ML-Module — SiddheshMurkute](https://github.com/SiddheshMurkute/PCBVision-ML-Module) |
+| Windows backend and web dashboard              | [PCB-Vision — prit-esh-20](https://github.com/prit-esh-20/PCB-Vision)                           |
 
 The trained inference weights are included in this repository. The training notebooks and dashboard source are maintained separately.
 
@@ -51,11 +63,11 @@ The inspection pipeline acquires an image, detects components, extracts applicab
 
 Template-based inspection compares detected components with expected reference information. Detection-only inspection evaluates available evidence without a selected reference template. Checks requiring unavailable reference values cannot establish a meaningful comparison.
 
-| Status | Meaning |
-|---|---|
-| `PASS` | Applicable evidence satisfies the configured decision rules. |
-| `FAIL` | An applicable check fails or a recognized defect triggers a failure rule. |
-| `UNVERIFIED` | Available evidence is insufficient for a definitive verification result. |
+| Status       | Meaning                                                                   |
+| ------------ | ------------------------------------------------------------------------- |
+| `PASS`       | Applicable evidence satisfies the configured decision rules.              |
+| `FAIL`       | An applicable check fails or a recognized defect triggers a failure rule. |
+| `UNVERIFIED` | Available evidence is insufficient for a definitive verification result.  |
 
 A detection-only PASS is not proof that a PCB is defect-free. Optical inspection does not replace electrical testing.
 
@@ -65,14 +77,14 @@ The companion ML repository documents a YOLO11s model trained for 100 epochs at 
 
 ### Reported test-set performance
 
-| Metric | Value |
-|---|---:|
-| Precision | 89.46% |
-| Recall | 78.96% |
-| mAP@50 | 85.75% |
-| mAP@50–95 | 66.21% |
-| Test images | 882 |
-| Ground-truth annotations | 9,345 |
+| Metric                   |  Value |
+| ------------------------ | -----: |
+| Precision                | 89.46% |
+| Recall                   | 78.96% |
+| mAP@50                   | 85.75% |
+| mAP@50–95                | 66.21% |
+| Test images              |    882 |
+| Ground-truth annotations |  9,345 |
 
 Source: [ML evaluation summary](https://github.com/SiddheshMurkute/PCBVision-ML-Module/blob/main/runs/detect/yolo11s_89class_v1/evaluation/FINAL_EVALUATION_SUMMARY.json).
 
@@ -82,14 +94,14 @@ These metrics describe the evaluated detection model, not complete PCB inspectio
 
 The firmware targets the Raspberry Pi inspection system with a compatible autofocus camera, status LEDs, buzzer and I2C LCD. The following settings are taken from `firmwares/hardware/hardware.py`.
 
-| Peripheral | BCM GPIO / configuration | Pi physical pin |
-|---|---|---|
-| Green LED | GPIO 17 | 11 |
-| Red LED | GPIO 27 | 13 |
-| Buzzer | GPIO 22 | 15 |
-| LCD SDA | I2C bus 1 / GPIO 2 | 3 |
-| LCD SCL | I2C bus 1 / GPIO 3 | 5 |
-| LCD | 16 × 2, PCF8574, address `0x27` | — |
+| Peripheral | BCM GPIO / configuration        | Pi physical pin |
+| ---------- | ------------------------------- | --------------- |
+| Green LED  | GPIO 17                         | 11              |
+| Red LED    | GPIO 27                         | 13              |
+| Buzzer     | GPIO 22                         | 15              |
+| LCD SDA    | I2C bus 1 / GPIO 2              | 3               |
+| LCD SCL    | I2C bus 1 / GPIO 3              | 5               |
+| LCD        | 16 × 2, PCF8574, address `0x27` | —               |
 
 The hardware controller displays inspection progress, activates the green LED for PASS, and activates the red LED and buzzer for FAIL or error. Use suitable LED current-limiting resistors and a compatible buzzer driver. Verify LCD supply voltage and I2C logic levels before connecting; Raspberry Pi GPIO is not 5 V tolerant. This table describes software pin assignments, not a verified electrical schematic.
 
@@ -247,20 +259,20 @@ Open the URL printed by Vite (normally `http://localhost:5173`). Disabling mock 
 
 The following routes are provided by `firmwares/api/server.py`:
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/health` | Service health |
-| GET | `/camera/status` | Camera status |
-| POST | `/camera/capture` | Capture image |
-| POST | `/inspection/run` | Camera inspection |
-| POST | `/inspection/upload` | Uploaded-image inspection |
-| GET | `/inspection/image` | Retrieve inspection artifact |
-| GET | `/templates` | List templates |
-| POST | `/templates/start` | Start reference capture session |
-| POST | `/templates/next` | Capture next reference image |
-| POST | `/templates/finish` | Finish template session |
-| POST | `/templates/cancel` | Cancel template session |
-| POST | `/templates/create` | Create template from uploaded references |
+| Method | Endpoint             | Purpose                                  |
+| ------ | -------------------- | ---------------------------------------- |
+| GET    | `/health`            | Service health                           |
+| GET    | `/camera/status`     | Camera status                            |
+| POST   | `/camera/capture`    | Capture image                            |
+| POST   | `/inspection/run`    | Camera inspection                        |
+| POST   | `/inspection/upload` | Uploaded-image inspection                |
+| GET    | `/inspection/image`  | Retrieve inspection artifact             |
+| GET    | `/templates`         | List templates                           |
+| POST   | `/templates/start`   | Start reference capture session          |
+| POST   | `/templates/next`    | Capture next reference image             |
+| POST   | `/templates/finish`  | Finish template session                  |
+| POST   | `/templates/cancel`  | Cancel template session                  |
+| POST   | `/templates/create`  | Create template from uploaded references |
 
 Use the running FastAPI `/docs` page for request schemas. The Windows backend exposes `/api/inspection/run`, `/api/inspection/upload`, `/api/rpi/health`, `/api/health/database` and other dashboard routes. The backend translates inspection responses and persists records. Raspberry Pi filesystem paths are not directly accessible on Windows; use the image-serving API.
 
@@ -284,17 +296,17 @@ The retained images are `data/input/test.jpg` and `data/input/pcb_20261004_15424
 
 For end-to-end testing, verify Pi health, camera capture, Windows database health, dashboard real-API mode, uploaded-image inspection, template inspection, artifact rendering and inspection-history persistence.
 
-| Problem | Check |
-|---|---|
-| Model not found | Exact deployment path and `models/best.pt` |
-| Camera unavailable | Camera connection, camera listing and capture command |
-| LCD unavailable | I2C enabled, address, wiring and permissions |
-| Dashboard shows mock results | `VITE_USE_MOCK_API=false`; restart Vite |
-| Pi result not shown | Backend logs, network request and response schema |
-| Images missing | Image-serving API and returned artifact paths |
-| Database failure | Connection string, schema and transaction errors |
-| Missing XAI explanation | Artifact generation, API key and external service status |
-| UNVERIFIED result | Available checks, selected template and decision reason |
+| Problem                      | Check                                                    |
+| ---------------------------- | -------------------------------------------------------- |
+| Model not found              | Exact deployment path and `models/best.pt`               |
+| Camera unavailable           | Camera connection, camera listing and capture command    |
+| LCD unavailable              | I2C enabled, address, wiring and permissions             |
+| Dashboard shows mock results | `VITE_USE_MOCK_API=false`; restart Vite                  |
+| Pi result not shown          | Backend logs, network request and response schema        |
+| Images missing               | Image-serving API and returned artifact paths            |
+| Database failure             | Connection string, schema and transaction errors         |
+| Missing XAI explanation      | Artifact generation, API key and external service status |
+| UNVERIFIED result            | Available checks, selected template and decision reason  |
 
 ## Working prototype
 
