@@ -1,25 +1,42 @@
-# Python
+# Python cache and compiled files
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 
-# Virtual environment
+# Virtual environments
 venv/
+.venv/
+env/
 
-# Runtime data
-data/input/*
-data/output/*
-results/
+# Generated inspection inputs
+/firmwares/data/input/*
+!/firmwares/data/input/test.jpg
+!/firmwares/data/input/pcb_20261004_154241.jpg
 
-# Temporary files
+# Generated runtime files
+/firmwares/data/output/
+/firmwares/data/template_sessions/
+/firmwares/captures/
+/firmwares/results/
+/firmwares/templates/active_template.json
+
+# Backup and temporary files
+*.bak
+*.bak_*
+*.backup
 *.tmp
 *.log
 
-# IDE
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# IDE configuration
 .vscode/
 .idea/
 
-# OS
+# Operating system files
 .DS_Store
 Thumbs.db
