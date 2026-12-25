@@ -1,0 +1,33 @@
+{
+    "template_name": "ESP32 Programmer",
+    "created_at": "2026-10-26T12:20:47.488145",
+    "reference_images": [
+        "images/reference_01.jpg",
+        "images/reference_02.jpg",
+        "images/reference_03.jpg",
+        "images/reference_04.jpg"
+    ],
+    "reference_image_count": 4,
+    "component_count": 1,
+    "components": [
+        {
+            "class_id": 66,
+            "class_name": "FT-232-USB-Serial-Module",
+            "count": 1,
+            "normalized_center": {
+                "x": 0.5074488059761598,
+                "y": 0.5798068624884913
+            },
+            "orientation": null,
+            "polarity": null,
+            "size_shape": {
+                "width": 0.2064559779216334,
+                "height": 0.2805383712803472
+            },
+            "spacing": null,
+            "reference_observations": 4,
+            "average_confidence": 0.7929646521806717,
+            "reference_id": "C001"
+        }
+    ]
+}
